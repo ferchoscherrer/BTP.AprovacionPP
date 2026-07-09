@@ -1,0 +1,242 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "cotemar.aprobacionprontospagos",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.12.5",
+      "toolsId": "aecf66e5-9c37-4031-8911-fddb4d8a7a93"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "aprobacionprontospagos-display": {
+          "semanticObject": "aprobacionprontospagos",
+          "action": "display",
+          "title": "{{flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+    "dataSources": {
+      "solicitudes": {
+        "uri": "/solicitud.xsodata/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      },
+      "prontoPago": {
+        "uri": "/ZFI_PRONTO_PAGO_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "srvhadPP": {
+        "uri": "/PRONTOS_PAGOS/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "srvAprobador": {
+        "uri": "/aprobador.xsodata/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/aprobador/metadata.xml"
+        }
+      },
+      "userApi": {
+        "uri": "user-api/currentUser"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.121.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "cotemar.aprobacionprontospagos.i18n.i18n"
+        }
+      },
+      "": {
+        "type": "sap.ui.model.json.JSONModel",
+        "dataSource": "jDATA"
+      },
+      "supplierInput": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "solicitudDetail": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "solicitudMaster": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "hadPP": {
+        "dataSource": "srvhadPP",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "preload": true
+        }
+      },
+      "aprobadores": {
+        "dataSource": "srvAprobador",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "preload": true
+        }
+      },
+      "userData": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "prontoPago": {
+        "dataSource": "prontoPago",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "preload": true
+        }
+      },
+      "solicitudes": {
+        "dataSource": "solicitudes",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "preload": true
+        }
+      },
+      "jDATA": {
+        "uri": "model/data.json",
+        "type": "JSON"
+      },
+      "approversGraph": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "oToolsModel": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "cotemar.aprobacionprontospagos.view",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "AprobacionMaster",
+          "pattern": ":?query:",
+          "target": [
+            "AprobacionMaster"
+          ]
+        },
+        {
+          "name": "AprobacionDetail",
+          "pattern": "AprobacionDetail/{idSolicitud}/{idSolicitudVersion}",
+          "target": [
+            "AprobacionMaster",
+            "AprobacionDetail"
+          ]
+        }
+      ],
+      "targets": {
+        "AprobacionMaster": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "aprobacionMaster",
+          "viewName": "AprobacionMaster"
+        },
+        "AprobacionDetail": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "controlAggregation": "midColumnPages",
+          "viewId": "aprobacionDetail",
+          "viewName": "AprobacionDetail"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "cotemar.aprobacionprontospagos.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "cotemaraprobacionprontospagos"
+  }
+}

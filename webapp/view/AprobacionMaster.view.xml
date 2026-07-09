@@ -1,0 +1,311 @@
+<mvc:View
+    controllerName="cotemar.aprobacionprontospagos.controller.AprobacionMaster"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        showFooter='false'
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>master.tableTitle}" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        persistencyKey="PersKeyFilterBar"
+                        search=".solicitudesFilter"
+                        useToolbar="false"
+                        showGoOnFB="true"
+                        showFilterConfiguration="false"
+                    >
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="A"
+                                label="{i18n>master.filterBar.society}"
+                                id="itemFilterSociety"
+                            >
+                                <fb:control>
+                                    <ComboBox
+                                        id="societyCombo"
+                                        placeholder="{i18n>master.filterBar.society.placeholder}"
+                                        items="{path:'prontoPago>/MatchcodesSet', length : 50000, filters:[{ path: 'Campo', operator: 'EQ', value1: 'Sociedad' }]}"
+                                    >
+                                        <core:ListItem
+                                            id="listItemTemplateSociety"
+                                            key="{prontoPago>Valor}"
+                                            text="{= ${prontoPago>Valor}+' - '+${prontoPago>Descripcion}}"
+                                        />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="B"
+                                label="{i18n>master.filterBar.supplier}"
+                                id="itemFilterSupplier"
+                            >
+                                <fb:control>
+                                    <!-- <ComboBox
+                                        id="supplierCombo"
+                                        placeholder="{i18n>master.filterBar.supplier.placeholder}"
+                                        items="{path:'prontoPago>/MatchcodesSet', length : 1000, filters:[{ path: 'Campo', operator: 'EQ', value1: 'Proveedor' }]}"
+                                    > -->
+
+                                    <!-- <ComboBox
+                                        id="supplierCombo"
+                                        placeholder="{i18n>master.filterBar.supplier.placeholder}"
+                                        items="{path:'prontoPago>/MatchcodesSet', length : 50000, filters:[{ path: 'Campo', operator: 'EQ', value1: 'Proveedor' }]}"
+                                    >
+                                        <core:ListItem
+                                            key="{prontoPago>Valor}"
+                                            text="{parts: ['prontoPago>Valor','prontoPago>Descripcion'],formatter: '.formatter.formatComboValue'}"
+                                        />
+                                    </ComboBox> -->
+                                    <Input
+                                        id="supplierInput"
+                                        placeholder="{i18n>master.filterBar.supplier.placeholder}"
+                                        showSuggestion="true"
+                                        showTableSuggestionValueHelp="false"
+                                        suggest="handleSuggest"
+                                        filterSuggests="false"
+                                    >
+                                        <suggestionColumns>
+                                            <Column>
+                                                <Label text="Valor" />
+                                            </Column>
+                                            <Column>
+                                                <Label text="Descripción" />
+                                            </Column>
+                                        </suggestionColumns>
+                                    </Input>
+                                    
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="D"
+                                visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                                label="{i18n>master.filterBar.currency}"
+                                id="itemFilterCurrency"
+                            >
+                                <fb:control>
+                                    <ComboBox
+                                        id="currencyCombo"
+                                        placeholder="{i18n>master.filterBar.currency.placeholder}"
+                                        items="{path:'prontoPago>/MatchcodesSet',  length : 50000, filters:[{ path: 'Campo', operator: 'EQ', value1: 'Moneda' }]}"
+                                    >
+                                        <core:ListItem
+                                            key="{prontoPago>Valor}"
+                                            text="{= ${prontoPago>Valor}+' - '+${prontoPago>Descripcion}}"
+                                        />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="C"
+                                visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                                label="{i18n>master.filterBar.request}"
+                                id="itemFilterRequest"
+                            >
+                                <fb:control>
+                                    <!-- <ComboBox id="requestCombo" placeholder="{i18n>master.filterBar.request.placeholder}"
+										items="{path:'prontoPago>/MatchcodesSet', filters:[{ path: 'Campo', operator: 'EQ', value1: 'Solicitud' }]}">
+										<core:ListItem key="{prontoPago>Valor}" text="{prontoPago>Descripcion}"/>
+									</ComboBox> -->
+                                    <Input
+                                        id="requestInput"
+                                      
+                                        placeholder="{i18n>master.filterBar.request.placeholder}"
+                                    />
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table
+                id="SolicitudesListTable"
+                growing="true"
+                growingScrollToLoad="true"
+                growingThreshold="20"
+                selectionChange="onSelectChange"
+                width="auto"
+                enableBusyIndicator="true"
+                mode="MultiSelect"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>master.tableTitle}" />
+                        <ToolbarSpacer />
+                        <Button
+                            type="Accept"
+                            icon="sap-icon://excel-attachment"
+                            press="onOpenExportDialog"
+                            text="Descargar"
+                            visible="{oToolsModel>/isExportVisible}"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                    >
+                        <Text text="{i18n>master.tableColumn.request}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                    >
+                        <Text text="{i18n>master.tableColumn.society}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                    >
+                        <Text text="{i18n>master.tableColumn.supplier}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                    >
+                        <Text text="{i18n>master.tableColumn.document}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text text="{i18n>master.tableColumn.POInvoice}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                    >
+                        <Text
+                            text="{i18n>master.tableColumn.invoiceReference}"
+                        />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text text="{i18n>master.tableColumn.invoiceAmount}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text text="{i18n>master.tableColumn.currency}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text text="{i18n>master.tableColumn.dateRequest}" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text
+                            text="{i18n>master.tableColumn.datePaymentProposal}"
+                        />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        demandPopin="true"
+                        visible="{= ${appView>/layout} === 'TwoColumnsMidExpanded' ? false : true }"
+                    >
+                        <Text text="{i18n>master.tableColumn.status}" />
+                    </Column>
+                </columns>
+                <dependents>
+                    <ColumnListItem
+                        vAlign="Middle"
+                        type="Active"
+                        press="onPressPartidaAbierta"
+                        id="SolicitudesTableItemTemplate"
+                    >
+                        <cells>
+                            <ObjectIdentifier
+                                title="{solicitudes>ID_SOLICITUD}"
+                                text="Version: {solicitudes>SOLICITUD_VERSION}"
+                            />
+                            <ObjectIdentifier
+                                title="{solicitudes>SOCIEDAD_DESC}"
+                                text="{solicitudes>SOCIETY}"
+                            />
+                            <ObjectIdentifier
+                                title="{solicitudes>SUPPLIER_DESC}"
+                                text="{solicitudes>SUPPLIER}"
+                            />
+                            <Text text="{solicitudes>DOCUMENT}" />
+                            <Text text="{solicitudes>ORDEN_COMPRA}" />
+                            <Text text="{solicitudes>REFERENCIA}" />
+                            <Text
+                                text="{path :'solicitudes>MONEY', formatter: '.formatter.formatNumber'}"
+                            />
+                            <Text text="{solicitudes>MONEDA}" />
+                            <Text
+                                text="{path: 'solicitudes>FECHA', formatter: '.formatter.formatDate'}"
+                            />
+                            <Text
+                                text="{path: 'solicitudes>PAYMENT_DATE', formatter: '.formatter.formatDate'}"
+                            />
+                            <ObjectStatus
+                                text="{ path: 'solicitudes>ID_ESTADO', formatter: '.formatter.formatStatus'}"
+                                state="{ path: 'solicitudes>ID_ESTADO', formatter: '.formatter.statusColor'}"
+                                icon="sap-icon://circle-task-2"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </dependents>
+            </Table>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    type="Attention"
+                    text="{i18n>Aprobacion.btn.Cancel}"
+                    press="onOpenMassiveActionDialogPress"
+                    class="sapUiSmallMarginBeginEnd"
+                />
+                <Button
+                    type="Reject"
+                    text="{i18n>Aprobacion.btn.Reject}"
+                    press="onOpenMassiveActionDialogPress"
+                    class="sapUiSmallMarginBeginEnd"
+                />
+                <Button
+                    type="Accept"
+                    text="{i18n>Aprobacion.btn.Approve}"
+                    press="onOpenMassiveActionDialogPress"
+                    class="sapUiTinyMarginBegin"
+                />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

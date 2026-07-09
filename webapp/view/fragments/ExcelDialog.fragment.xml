@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="excelDialog"
+        title="Exportar Solicitud a archivo Excel"
+        stretchOnPhone="true"
+    >
+        <VBox class="sapUiSmallMargin">
+            <f:SimpleForm
+                layout="ResponsiveGridLayout"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="{i18n>master.label.dateRange}" />
+                    <DateRangeSelection
+                        id="dateRange"
+                        delimiter="-"
+                        dateValue="{oToolsModel>/startDate}"
+                        secondDateValue="{oToolsModel>/endDate}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd/MM/yyyy"
+                    />
+                </f:content>
+            </f:SimpleForm>
+        </VBox>
+        <endButton>
+            <Button
+                text="{i18n>exportDialog.cancel}"
+                press="onCloseExportDialog"
+            />
+        </endButton>
+        <beginButton>
+            <Button
+                text="{i18n>exportDialog.export}"
+                type="Emphasized"
+                press="onExportToExcel"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

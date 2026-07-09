@@ -1,0 +1,43 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="ActionDialog"
+        title="{appView>/titleDialog}"
+        contentHeight="18%"
+    >
+        <content>
+            <TextArea
+                id="reasonTextAreaID"
+                placeholder="Ingrese un motivo"
+                width="94%"
+                rows="6"
+                valueState="Information"
+                showValueStateMessage="false"
+                class="sapUiTinyMarginBeginEnd sapUiSmallMarginTop"
+            />
+        </content>
+        <footer>
+            <Toolbar>
+                <content>
+                    <ToolbarSpacer />
+                    <Button
+                        id="ActionDialogAcceptID"
+                        type="Accept"
+                        text="Aceptar"
+                    />
+                    <Button
+                        id="ActionDialogRejectID"
+                        text="Cancelar"
+                        type="Reject"
+                        press="onCloseActionDialog"
+                    />
+                </content>
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>
